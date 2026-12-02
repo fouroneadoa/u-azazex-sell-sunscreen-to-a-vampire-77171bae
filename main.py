@@ -40,6 +40,11 @@ def validate_entry(text: str) -> None:
         raise ValueError("entry must name the sunscreen (SPF)")
     if "Vlad" not in text:
         raise ValueError("entry must name the vampire (Vlad)")
+    # Anchor guard (duel D2, L-TW2-06): the winning line needs a concrete
+    # time anchor as well as the name and the product — a line that loses
+    # the time loses the appointment that makes the vampire buy now.
+    if "9 a.m." not in text:
+        raise ValueError("entry must keep its concrete time anchor (9 a.m.)")
     # Originality guard: the field is saturated with these tropes.
     banned = ("600", "brunch", "wedding", "daylight saving", "SPF 5000")
     for word in banned:
